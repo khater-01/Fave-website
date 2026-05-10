@@ -1,0 +1,1688 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fave Café — قائمة الطعام</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: { extend: { fontFamily: { cairo: ["Cairo", "sans-serif"] } } },
+      }
+    </script>
+
+    <style>
+      /* ══════════════════════════════════════
+       CSS VARIABLES — LIGHT & DARK TOKENS
+    ══════════════════════════════════════ */
+      :root {
+        --bg: #f0ede6;
+        --surface: #ffffff;
+        --border: rgba(74, 21, 75, 0.09);
+        --text-primary: #4a154b;
+        --text-secondary: #6b2a6c;
+        --blue: #a8d1d1;
+        --blue-dark: #7bbaba;
+        --pink: #e8b4b8;
+        --pink-dark: #d9939a;
+        --pill-inactive: rgba(168, 209, 209, 0.22);
+        --pill-inactive-text: #4a154b;
+        --pill-active-bg: #4a154b;
+        --pill-active-text: #f0ede6;
+        --price-bg: rgba(74, 21, 75, 0.07);
+        --price-text: #4a154b;
+        --header-bg: rgba(240, 237, 230, 0.88);
+        --nav-bg: rgba(240, 237, 230, 0.92);
+        --card-shadow:
+          0 2px 20px rgba(74, 21, 75, 0.07), 0 1px 4px rgba(74, 21, 75, 0.04);
+        --card-shadow-h:
+          0 12px 36px rgba(74, 21, 75, 0.13), 0 3px 10px rgba(74, 21, 75, 0.07);
+        --footer-bg: #4a154b;
+        --wave-fill: #f0ede6;
+        --hero-grad: linear-gradient(
+          135deg,
+          rgba(168, 209, 209, 0.25),
+          rgba(232, 180, 184, 0.18)
+        );
+        --blob1: rgba(168, 209, 209, 0.32);
+        --blob2: rgba(232, 180, 184, 0.22);
+        --divider: #e8b4b8;
+        --logo-grad: linear-gradient(135deg, #4a154b 35%, #9b3e9c);
+        --toggle-bg: rgba(74, 21, 75, 0.07);
+        --toggle-border: rgba(74, 21, 75, 0.16);
+        --toggle-color: #4a154b;
+        --hours-bg: rgba(168, 209, 209, 0.2);
+        --hours-border: rgba(168, 209, 209, 0.5);
+      }
+
+      .dark {
+        --bg: #130a14;
+        --surface: #221023;
+        --border: rgba(168, 209, 209, 0.09);
+        --text-primary: #f0ede6;
+        --text-secondary: #c9a8ca;
+        --blue: #a8d1d1;
+        --blue-dark: #5aa0a0;
+        --pink: #e8b4b8;
+        --pink-dark: #c98890;
+        --pill-inactive: rgba(168, 209, 209, 0.09);
+        --pill-inactive-text: #c9a8ca;
+        --pill-active-bg: #a8d1d1;
+        --pill-active-text: #130a14;
+        --price-bg: rgba(168, 209, 209, 0.12);
+        --price-text: #a8d1d1;
+        --header-bg: rgba(19, 10, 20, 0.9);
+        --nav-bg: rgba(19, 10, 20, 0.95);
+        --card-shadow:
+          0 2px 24px rgba(0, 0, 0, 0.4), 0 1px 6px rgba(0, 0, 0, 0.28);
+        --card-shadow-h:
+          0 14px 42px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(168, 209, 209, 0.06);
+        --footer-bg: #0d080f;
+        --wave-fill: #130a14;
+        --hero-grad: linear-gradient(
+          135deg,
+          rgba(168, 209, 209, 0.06),
+          rgba(232, 180, 184, 0.05)
+        );
+        --blob1: rgba(168, 209, 209, 0.07);
+        --blob2: rgba(232, 180, 184, 0.06);
+        --divider: rgba(232, 180, 184, 0.3);
+        --logo-grad: linear-gradient(135deg, #c9a8ca 30%, #a8d1d1);
+        --toggle-bg: rgba(168, 209, 209, 0.09);
+        --toggle-border: rgba(168, 209, 209, 0.22);
+        --toggle-color: #a8d1d1;
+        --hours-bg: rgba(168, 209, 209, 0.09);
+        --hours-border: rgba(168, 209, 209, 0.22);
+      }
+
+      /* ── Base ── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Pacifico", cursive;
+        background-color: var(--bg);
+        color: var(--text-primary);
+        min-height: 100vh;
+        transition:
+          background-color 0.35s ease,
+          color 0.35s ease;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+        opacity: 0.6;
+      }
+
+      /* ── Scrollbar ── */
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* ── Header ── */
+      .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        background: var(--header-bg);
+        border-bottom: 1px solid var(--border);
+        transition:
+          background 0.35s ease,
+          border-color 0.35s ease;
+      }
+
+      /* ── Toggle Button ── */
+      #theme-toggle {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1.5px solid var(--toggle-border);
+        background: var(--toggle-bg);
+        color: var(--toggle-color);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition:
+          transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+          background 0.3s,
+          border-color 0.3s,
+          color 0.3s;
+      }
+      #theme-toggle:hover {
+        transform: scale(1.12) rotate(18deg);
+        background: var(--pink);
+        border-color: var(--pink-dark);
+        color: #4a154b;
+      }
+      #theme-toggle svg {
+        width: 17px;
+        height: 17px;
+      }
+      .icon-sun {
+        display: none;
+      }
+      .icon-moon {
+        display: block;
+      }
+      .dark .icon-sun {
+        display: block;
+      }
+      .dark .icon-moon {
+        display: none;
+      }
+
+      /* ── Category Nav Bar ── */
+      .cat-nav-bar {
+        position: sticky;
+        top: 62px;
+        z-index: 40;
+        background: var(--nav-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 10px 0;
+        transition:
+          background 0.35s ease,
+          border-color 0.35s ease;
+      }
+
+      /* ── Pills ── */
+      .pill {
+        white-space: nowrap;
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        background: var(--pill-inactive);
+        color: var(--pill-inactive-text);
+        transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .pill.active {
+        background: var(--pill-active-bg) !important;
+        color: var(--pill-active-text) !important;
+        border-color: var(--pill-active-bg) !important;
+        box-shadow: 0 3px 16px rgba(74, 21, 75, 0.2);
+      }
+      .dark .pill.active {
+        box-shadow: 0 3px 16px rgba(168, 209, 209, 0.2);
+      }
+      .pill:not(.active):hover {
+        background: var(--pink) !important;
+        border-color: var(--pink-dark) !important;
+        color: #4a154b !important;
+      }
+
+      /* ── Menu Card ── */
+      .menu-card {
+        background: var(--surface);
+        border-radius: 1.25rem;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        box-shadow: var(--card-shadow);
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.26s cubic-bezier(0.4, 0, 0.2, 1),
+          box-shadow 0.26s cubic-bezier(0.4, 0, 0.2, 1),
+          background 0.35s ease,
+          border-color 0.35s ease;
+      }
+      .menu-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--card-shadow-h);
+      }
+
+      .img-placeholder {
+        position: relative;
+        width: 100%;
+        padding-top: 68%;
+        overflow: hidden;
+      }
+      .img-placeholder-inner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dark .img-placeholder {
+        filter: brightness(0.78) saturate(0.8);
+      }
+
+      /* ── Price Badge ── */
+      .price-badge {
+        background: var(--price-bg);
+        color: var(--price-text);
+        border-radius: 9999px;
+        padding: 2px 12px;
+        font-weight: 700;
+        font-size: 0.88rem;
+        flex-shrink: 0;
+        transition:
+          background 0.35s ease,
+          color 0.35s ease;
+      }
+
+      /* ── Section Divider ── */
+      .section-divider {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+      }
+      .section-divider::before {
+        content: "";
+        flex: 1;
+        height: 1.5px;
+        border-radius: 2px;
+        background: linear-gradient(to right, var(--divider), transparent);
+      }
+      .section-divider::after {
+        content: "";
+        flex: 1;
+        height: 1.5px;
+        border-radius: 2px;
+        background: linear-gradient(to left, var(--divider), transparent);
+      }
+
+      /* ── Misc ── */
+      .cat-section {
+        display: none;
+      }
+      .cat-section.active {
+        display: block;
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--pink);
+        display: inline-block;
+      }
+      .logo-text {
+        background: var(--logo-grad);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* ── Hero ── */
+      .hero-band {
+        background: var(--hero-grad);
+        transition: background 0.35s ease;
+      }
+      .hero-tag {
+        background: rgba(232, 180, 184, 0.25);
+        border: 1px solid rgba(232, 180, 184, 0.5);
+        color: var(--text-primary);
+        transition:
+          background 0.35s ease,
+          color 0.35s ease;
+      }
+      .dark .hero-tag {
+        background: rgba(232, 180, 184, 0.08);
+        border-color: rgba(232, 180, 184, 0.2);
+      }
+
+      /* ── Social ── */
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(168, 209, 209, 0.14);
+        border: 1px solid rgba(168, 209, 209, 0.28);
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .social-btn:hover {
+        background: var(--blue);
+        transform: scale(1.1);
+      }
+      .social-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* ── Footer ── */
+      .site-footer {
+        background: var(--footer-bg);
+        color: #f0ede6;
+        transition: background 0.35s ease;
+      }
+
+      /* ── Animations ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-up {
+        animation: fadeUp 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
+      }
+      .delay-1 {
+        animation-delay: 0.08s;
+      }
+      .delay-2 {
+        animation-delay: 0.16s;
+      }
+      .delay-3 {
+        animation-delay: 0.24s;
+      }
+      .delay-4 {
+        animation-delay: 0.32s;
+      }
+      .delay-5 {
+        animation-delay: 0.4s;
+      }
+      .delay-6 {
+        animation-delay: 0.48s;
+      }
+
+      /* Smooth theme transitions on everything except animations */
+      :not(.fade-up) {
+        transition-property:
+          background-color, border-color, color, box-shadow, filter;
+        transition-duration: 0.32s;
+        transition-timing-function: ease;
+      }
+      .fade-up {
+        transition: none !important;
+        animation: fadeUp 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+    <header class="sticky-header">
+      <div
+        class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3"
+      >
+        <div class="flex flex-col leading-none shrink-0">
+          <span
+            class="logo-text font-pacifico font-black text-3xl"
+            style="letter-spacing: -0.03em"
+            >Fave</span
+          >
+          <span
+            class="text-xs font-medium"
+            style="color: var(--blue-dark); margin-top: -2px"
+            >café &amp; Restaurant</span
+          >
+        </div>
+
+        <p
+          class="hidden sm:block text-center text-sm font-medium"
+          style="color: var(--text-secondary)"
+        >
+          حيث كل لحظة لها نكهتها الخاصة ☕
+        </p>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Hours pill -->
+          <div
+            class="flex items-center gap-1.5 text-xs font-semibold rounded-full px-3 py-1.5"
+            style="
+              background: var(--hours-bg);
+              border: 1px solid var(--hours-border);
+              color: var(--text-primary);
+            "
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-3.5 h-3.5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path stroke-linecap="round" d="M12 6v6l4 2" />
+            </svg>
+            <span>٩ص – ١١م</span>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button
+            id="theme-toggle"
+            aria-label="تبديل الوضع الليلي"
+            title="تبديل الوضع الليلي"
+          >
+            <svg
+              class="icon-moon"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"
+              />
+            </svg>
+            <svg
+              class="icon-sun"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+    <section class="hero-band relative overflow-hidden">
+      <div
+        class="absolute -top-16 -right-16 w-72 h-72 rounded-full opacity-30 blur-3xl pointer-events-none"
+        style="background: var(--blob1)"
+      ></div>
+      <div
+        class="absolute -bottom-10 -left-10 w-56 h-56 rounded-full opacity-25 blur-3xl pointer-events-none"
+        style="background: var(--blob2)"
+      ></div>
+
+      <div
+        class="relative max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 text-center fade-up"
+      >
+        <p
+          class="hero-tag inline-flex items-center gap-2 text-xs font-semibold rounded-full px-4 py-1.5 mb-4"
+        >
+          <span class="dot"></span> قائمة طعامنا الرقمية
+          <span class="dot"></span>
+        </p>
+        <h1
+          class="text-3xl sm:text-4xl font-black mb-2"
+          style="color: var(--text-primary); line-height: 1.2"
+        >
+          أهلاً بك في <span style="color: var(--blue)">Fave</span>
+        </h1>
+        <p
+          class="text-sm sm:text-base font-medium"
+          style="color: var(--text-secondary); max-width: 420px; margin: 0 auto"
+        >
+          استمتع بتجربة قهوة استثنائية وحلويات تذيب القلب في أجواء دافئة ومريحة
+        </p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+       CATEGORY NAV
+  ══════════════════════════════════════ -->
+    <div class="cat-nav-bar">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div
+          id="category-nav"
+          class="flex gap-2.5 overflow-x-auto scrollbar-hide pb-0.5"
+          style="direction: rtl"
+        >
+          <button
+            class="pill active font-semibold text-sm px-5 py-2 rounded-full"
+            data-cat="all"
+          >
+            الكل
+          </button>
+          <button
+            class="pill font-semibold text-sm px-5 py-2 rounded-full"
+            data-cat="hot"
+          >
+            ☕ المشروبات الساخنة
+          </button>
+          <button
+            class="pill font-semibold text-sm px-5 py-2 rounded-full"
+            data-cat="cold"
+          >
+            🧊 القهوة الباردة
+          </button>
+          <button
+            class="pill font-semibold text-sm px-5 py-2 rounded-full"
+            data-cat="drinks"
+          >
+            🥤 المشروبات الأخرى
+          </button>
+          <button
+            class="pill font-semibold text-sm px-5 py-2 rounded-full"
+            data-cat="sweets"
+          >
+            🍰 الحلويات
+          </button>
+          <button
+            class="pill font-semibold text-sm px-5 py-2 rounded-full"
+            data-cat="bites"
+          >
+            🥐 اللقيمات
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+       MENU
+  ══════════════════════════════════════ -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-14">
+      <!-- HOT -->
+      <section class="cat-section active" data-section="hot">
+        <div class="section-divider">
+          <span class="text-lg font-black" style="color: var(--text-primary)"
+            >☕ المشروبات الساخنة</span
+          >
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="menu-card fade-up delay-1">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #c6e6e6, #a8d1d1)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">☕</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  كابتشينو كلاسيك
+                </h3>
+                <span class="price-badge">٢٥ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                إسبريسو غني مع رغوة حليب ناعمة ومخملية
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-2">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #f4d4d6, #e8b4b8)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🍵</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  ماتشا لاتيه دافئ
+                </h3>
+                <span class="price-badge">٣٠ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                مسحوق ماتشا ياباني أصيل مع حليب دافئ كريمي
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-3">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #ede0d4, #c8a882)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">☕</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  لاتيه فانيليا
+                </h3>
+                <span class="price-badge">٢٨ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                إسبريسو مزدوج مع شراب الفانيليا وحليب مُبخّر
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-4">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #d4c5e2, #b8a0cc)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🫖</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  شاي مراكشي
+                </h3>
+                <span class="price-badge">٢٠ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                شاي أخضر بالنعناع الطازج ومحلّى بالعسل الطبيعي
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-5">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #fce4d0, #f5b89a)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🍫</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  هوت شوكلت بلجيكي
+                </h3>
+                <span class="price-badge">٣٢ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                شوكولاتة بلجيكية داكنة ذائبة مع كريمة خفيفة
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-6">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #e8e0d0, #d4c8a8)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">☕</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  أمريكانو
+                </h3>
+                <span class="price-badge">١٨ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                إسبريسو مخفف بالماء الساخن لطعم ناعم ومتوازن
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLD -->
+      <section class="cat-section active" data-section="cold">
+        <div class="section-divider">
+          <span class="text-lg font-black" style="color: var(--text-primary)"
+            >🧊 القهوة الباردة</span
+          >
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="menu-card fade-up delay-1">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #c8e6f0, #8ec8e0)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🥤</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  آيس لاتيه
+                </h3>
+                <span class="price-badge">٢٨ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                إسبريسو بارد مع حليب كامل الدسم على ثلج مكعّب
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-2">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #d0e8c8, #a0cc88)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🍵</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  آيس ماتشا
+                </h3>
+                <span class="price-badge">٣٢ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                ماتشا سيريمونيال مع حليب اللوز والثلج المجروش
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-3">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #ffe8c8, #ffcc80)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">☕</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  كولد برو
+                </h3>
+                <span class="price-badge">٣٥ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                قهوة مُخمّرة على بارد ٢٤ ساعة لعمق استثنائي
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-4">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #f8d0e8, #e898c8)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🥤</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  فرابتشينو الوردي
+                </h3>
+                <span class="price-badge">٣٨ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                مزيج كريمي من الفراولة والكريما والبسكويت المحروق
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-5">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #c8d8f0, #88a8d8)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">☕</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  آيس أمريكانو
+                </h3>
+                <span class="price-badge">٢٢ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                إسبريسو مركّز صُبّ على الثلج لمذاق نظيف ومنعش
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OTHER DRINKS -->
+      <section class="cat-section active" data-section="drinks">
+        <div class="section-divider">
+          <span class="text-lg font-black" style="color: var(--text-primary)"
+            >🥤 المشروبات الأخرى</span
+          >
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="menu-card fade-up delay-1">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #ffe0c8, #ffc080)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🧃</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  عصير البرتقال الطازج
+                </h3>
+                <span class="price-badge">٢٢ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                برتقال طازج معصور لحظياً بلا إضافات
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-2">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #d8f0c8, #a8d888)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🌿</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  موهيتو أخضر
+                </h3>
+                <span class="price-badge">٢٦ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                نعناع طازج وليمون مع مياه فوّارة وسكر قصب
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-3">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #fce8f8, #e8b0e8)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🍓</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  سموزي الفراولة
+                </h3>
+                <span class="price-badge">٢٨ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                فراولة طازجة مع موز وعسل وحليب اللوز
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SWEETS -->
+      <section class="cat-section active" data-section="sweets">
+        <div class="section-divider">
+          <span class="text-lg font-black" style="color: var(--text-primary)"
+            >🍰 الحلويات</span
+          >
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="menu-card fade-up delay-1">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #f8e8d0, #e8c890)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🍮</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  كريم بروليه
+                </h3>
+                <span class="price-badge">٣٨ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                كريمة فرنسية كلاسيكية بطبقة سكر محروق هشّة
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-2">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #f0d0e8, #e098c8)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🎂</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  تشيز كيك الفراولة
+                </h3>
+                <span class="price-badge">٤٢ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                قاعدة بسكويت مقرمشة مع كريمة جبن ناعمة وصلصة الفراولة
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-3">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #d8c8f0, #b890e0)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🍫</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  لافا كيك الشوكولاتة
+                </h3>
+                <span class="price-badge">٤٥ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                كعكة شوكولاتة دافئة بقلب سائل مع مثلجات الفانيليا
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-4">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #e8f0d8, #c0d898)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🍵</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  كيك الماتشا الياباني
+                </h3>
+                <span class="price-badge">٤٨ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                طبقات ناعمة من إسفنج الماتشا والكريما اليابانية
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-5">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #ffe8e0, #ffb8a0)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🧁</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  كب كيك يومي
+                </h3>
+                <span class="price-badge">١٨ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                تشكيلة يومية متجددة من كب كيك بنكهات الموسم
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BITES -->
+      <section class="cat-section active" data-section="bites">
+        <div class="section-divider">
+          <span class="text-lg font-black" style="color: var(--text-primary)"
+            >🥐 اللقيمات</span
+          >
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="menu-card fade-up delay-1">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #f8f0d8, #e8d898)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🥐</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  كرواسان زبدة
+                </h3>
+                <span class="price-badge">١٥ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                كرواسان فرنسي محضّر يومياً بزبدة ممتازة
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-2">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #f0e8f8, #d0b8e8)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🧇</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  وافل بلجيكي
+                </h3>
+                <span class="price-badge">٣٥ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                وافل طازج مع مربى الفراولة والقشطة والعسل
+              </p>
+            </div>
+          </div>
+
+          <div class="menu-card fade-up delay-3">
+            <div
+              class="img-placeholder"
+              style="background: linear-gradient(135deg, #fce8d0, #f8c890)"
+            >
+              <div class="img-placeholder-inner flex-col gap-1">
+                <span style="font-size: 3rem">🥞</span
+                ><span
+                  class="text-xs font-semibold opacity-40"
+                  style="color: var(--text-primary)"
+                  >Fave</span
+                >
+              </div>
+            </div>
+            <div class="p-4 flex flex-col gap-1.5 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h3
+                  class="font-bold text-base leading-snug"
+                  style="color: var(--text-primary)"
+                >
+                  بان كيك بالموز
+                </h3>
+                <span class="price-badge">٣٢ ر.س</span>
+              </div>
+              <p
+                class="text-xs leading-relaxed font-medium"
+                style="color: var(--text-secondary)"
+              >
+                برج بان كيك هش مع شرائح الموز وشراب القيقب
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+    <footer class="site-footer mt-8 relative overflow-hidden">
+      <div
+        class="absolute top-0 left-0 w-64 h-64 rounded-full opacity-10 blur-3xl pointer-events-none"
+        style="background: #a8d1d1; transform: translate(-30%, -30%)"
+      ></div>
+      <div
+        class="absolute bottom-0 right-0 w-48 h-48 rounded-full opacity-10 blur-3xl pointer-events-none"
+        style="background: #e8b4b8; transform: translate(20%, 20%)"
+      ></div>
+
+      <!-- Wave transition -->
+      <div
+        class="w-full overflow-hidden leading-none"
+        style="height: 48px; margin-top: -1px"
+      >
+        <svg
+          viewBox="0 0 1440 48"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          class="w-full h-full"
+        >
+          <path
+            d="M0,24 C360,48 1080,0 1440,24 L1440,48 L0,48 Z"
+            fill="var(--footer-bg)"
+          />
+          <path
+            d="M0,32 C360,8 1080,48 1440,16 L1440,0 L0,0 Z"
+            fill="var(--bg)"
+          />
+        </svg>
+      </div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-10">
+        <div
+          class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center sm:text-right"
+        >
+          <div class="flex flex-col items-center sm:items-start gap-3">
+            <span
+              class="font-black text-3xl"
+              style="color: #a8d1d1; letter-spacing: -0.03em"
+              >Fave</span
+            >
+            <p
+              class="text-sm leading-relaxed"
+              style="color: rgba(240, 237, 230, 0.7)"
+            >
+              مكانك المفضّل لقهوة استثنائية وحلويات<br />لا تُنسى في أجواء دافئة
+            </p>
+            <div class="flex gap-2 mt-1">
+              <a href="#" aria-label="Instagram" class="social-btn">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="#A8D1D1"
+                  stroke-width="1.8"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.5" fill="#A8D1D1" />
+                </svg>
+              </a>
+              <a href="#" aria-label="Twitter" class="social-btn">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="#A8D1D1"
+                >
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  />
+                </svg>
+              </a>
+              <a href="#" aria-label="TikTok" class="social-btn">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="#A8D1D1"
+                >
+                  <path
+                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center sm:items-start gap-3">
+            <h4
+              class="font-bold text-sm uppercase"
+              style="color: #e8b4b8; letter-spacing: 0.12em"
+            >
+              ساعات العمل
+            </h4>
+            <div
+              class="space-y-1.5 text-sm"
+              style="color: rgba(240, 237, 230, 0.8)"
+            >
+              <div
+                class="flex items-center gap-2 justify-center sm:justify-start"
+              >
+                <span
+                  style="
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: #a8d1d1;
+                    display: inline-block;
+                    flex-shrink: 0;
+                  "
+                ></span>
+                <span>السبت – الخميس: ٩:٠٠ ص – ١١:٠٠ م</span>
+              </div>
+              <div
+                class="flex items-center gap-2 justify-center sm:justify-start"
+              >
+                <span
+                  style="
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: #e8b4b8;
+                    display: inline-block;
+                    flex-shrink: 0;
+                  "
+                ></span>
+                <span>الجمعة: ٢:٠٠ م – ١١:٣٠ م</span>
+              </div>
+              <div
+                class="flex items-center gap-2 justify-center sm:justify-start mt-2 text-xs"
+                style="color: rgba(240, 237, 230, 0.42)"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3.5 h-3.5 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path
+                    stroke-linecap="round"
+                    d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.25 3.75a1 1 0 0 1-.23 1.02l-1.97 1.97a16 16 0 0 0 6.28 6.28l1.97-1.97a1 1 0 0 1 1.02-.23l3.75 1.25a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.16 21 3 14.84 3 7V6a1 1 0 0 1 0-1z"
+                  />
+                </svg>
+                <span>للحجوزات: 0500000000</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center sm:items-start gap-3">
+            <h4
+              class="font-bold text-sm uppercase"
+              style="color: #e8b4b8; letter-spacing: 0.12em"
+            >
+              الموقع
+            </h4>
+            <div
+              class="space-y-2 text-sm"
+              style="color: rgba(240, 237, 230, 0.8)"
+            >
+              <div
+                class="flex items-start gap-2 justify-center sm:justify-start"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-4 h-4 mt-0.5 shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="#A8D1D1"
+                  stroke-width="1.8"
+                >
+                  <path
+                    stroke-linecap="round"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    d="M15 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
+                  />
+                </svg>
+                <span
+                  >حي العليا، طريق الملك فهد<br />الرياض، المملكة العربية
+                  السعودية</span
+                >
+              </div>
+              <a
+                href="https://maps.google.com"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full transition-all hover:scale-105"
+                style="
+                  background: rgba(168, 209, 209, 0.17);
+                  border: 1px solid rgba(168, 209, 209, 0.36);
+                  color: #a8d1d1;
+                "
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-3.5 h-3.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    d="M10 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
+                فتح الخريطة
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs"
+          style="
+            border-top: 1px solid rgba(240, 237, 230, 0.1);
+            color: rgba(240, 237, 230, 0.36);
+          "
+        >
+          <span>© ٢٠٢٥ Fave Café — جميع الحقوق محفوظة</span>
+          <span class="flex items-center gap-1.5"
+            >صُنع بـ <span style="color: #e8b4b8">♥</span> في الرياض</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- ══════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════ -->
+    <script>
+      /* ─── THEME TOGGLE ─── */
+      const html = document.documentElement
+      const btn = document.getElementById("theme-toggle")
+
+      // Init: respect localStorage or system preference
+      const stored = localStorage.getItem("fave-theme")
+      const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+      const startDark = stored ? stored === "dark" : sysDark
+
+      function setTheme(dark) {
+        html.classList.toggle("dark", dark)
+        localStorage.setItem("fave-theme", dark ? "dark" : "light")
+      }
+
+      setTheme(startDark)
+
+      btn.addEventListener("click", () =>
+        setTheme(!html.classList.contains("dark"))
+      )
+
+      /* ─── CATEGORY FILTER ─── */
+      const nav = document.getElementById("category-nav")
+      const pills = nav.querySelectorAll(".pill")
+      const sections = document.querySelectorAll(".cat-section")
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const cat = pill.dataset.cat
+
+          pills.forEach((p) => p.classList.remove("active"))
+          pill.classList.add("active")
+
+          sections.forEach((sec) => {
+            const show = cat === "all" || sec.dataset.section === cat
+            sec.classList.toggle("active", show)
+            if (show) {
+              sec.querySelectorAll(".menu-card").forEach((card, i) => {
+                card.style.animation = "none"
+                card.offsetHeight
+                card.style.animation = ""
+                card.style.animationDelay = i * 0.08 + "s"
+              })
+            }
+          })
+
+          pill.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "center",
+          })
+        })
+      })
+    </script>
+  </body>
+</html>
